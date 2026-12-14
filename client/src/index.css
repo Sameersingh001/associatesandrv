@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B1F42;
+  --color-navy-deep: #07152E;
+  --color-alabaster: #F8FAFC;
+  --color-slate-soft: #EEF2F7;
+  --color-amber-rich: #A15C07;
+  --color-gold-bright: #F2B029;
+  --color-sapphire: #0284C7;
+  --color-emerald-leaf: #2E7D32;
+  --color-ink-body: #334155;
+  --color-ink-muted: #475569;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0B1F42;
+    scroll-behavior: auto;
+  }
+
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [data-cursor] {
+    cursor: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Editorial Reading Prose  High Contrast Navy & Slate */
+.editorial-prose {
+  font-family: var(--font-sans);
+  color: #1E293B;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+@media (min-width: 640px) {
+  .editorial-prose {
+    font-size: 1.05rem;
+  }
+}
+
+.editorial-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 2rem;
+  margin-bottom: 0.9rem;
+  color: #0B1F42;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(11, 31, 66, 0.14);
+}
+
+@media (min-width: 640px) {
+  .editorial-prose h2 {
+    font-size: 1.95rem;
+  }
+}
+
+.editorial-prose h3 {
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+  color: #0B1F42;
+}
+
+@media (min-width: 640px) {
+  .editorial-prose h3 {
+    font-size: 1.35rem;
+  }
+}
+
+.editorial-prose p {
+  margin-bottom: 1.2rem;
+  color: #334155;
+  text-align: justify;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin-bottom: 1.4rem;
+  padding-left: 1.4rem;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.5rem;
+  color: #334155;
+  text-align: justify;
+}
+
+.editorial-prose strong {
+  font-weight: 600;
+  color: #0B1F42;
+}
+
+.editorial-prose blockquote {
+  border-left: 3px solid #0369A1;
+  padding-left: 1.25rem;
+  margin: 1.5rem 0;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  color: #334155;
+  text-align: justify;
+}
+
+.editorial-prose a {
+  color: #0284C7;
+  text-decoration: underline;
+  text-decoration-color: #0284C7;
+  text-underline-offset: 4px;
+}
+
+.editorial-prose img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border-radius: 2px;
+  border: 1px solid rgba(11, 31, 66, 0.14);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EEF2F7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0B1F42;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0369A1;
+}
+
+/* Continuous infinite horizontal loop for Core Areas of Counsel */
+@keyframes marqueeLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeLoop 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

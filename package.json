@@ -1,0 +1,16 @@
+{
+  "name": "ravindra-vikram-law-associates",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ravindra Vikram Law Associates  Editorial Law Firm Website & CMS",
+  "scripts": {
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"yellow,cyan\" \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "seed": "node server/seed/seedData.js",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
